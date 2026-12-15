@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-nist-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiNist",
+  "ontologySha256": "e9637239134c1885825afd6a6832f5190b4e2f7d3bb858b46494e08535766348",
+  "ontologyMetadataSha256": "9660d1bcb264df2868b8ad385074f7b9ca5b4d0d424ec919a2e5ed1e31b375e1",
+  "sdkTreeSha256": "c697571eebf308cdd767413e047c5376b351ff1e4f5f811899d00786196a765b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "43f1e4ff5db76188052743313e4f212243bd79f620e6346d146823ec16a5c82c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "047b0bd3e0ec44989bd286823401365c54b3c16f196f43973cc8f099bc381e38"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "072640ba4c640ead0d77de84b9ad2552c511167c784ade2a21667c9717a697cd"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateProtocolNamespace.ts",
+      "sha256": "a662d112ebcddb13264a93747436f7682eab695ce4a849fd4f1d157d5d23ee8d"
+    },
+    {
+      "path": "sdk/ontology/actions/flagControlGap.ts",
+      "sha256": "79a32c3277607673b2f2cd3aa34f5bd398e6ed4565b90edfbc2986f736728599"
+    },
+    {
+      "path": "sdk/ontology/actions/initiatePostureAssessment.ts",
+      "sha256": "72f0bb153532968f84dbe19f24137e2abc0741d15e25619d705684706431940d"
+    },
+    {
+      "path": "sdk/ontology/actions/launchRemediationWorkflow.ts",
+      "sha256": "3640f49f13f2b49265177ddad0b81568d508af2dec99a0d3eccc8254fad443af"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCommunityProfile.ts",
+      "sha256": "6712bb8317ab3db59f5795db02434cf2f0ab1b5ef99918e3d5059c83e0df7ebb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "895b14b89021ec5e659aa4762c9d295e7e22109e40bf3cf59f7a2f70d9e3090c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5c017f6cf2e8efea32a091ae4e0d049b6768f426ea68cbedffc8df0f153057c3"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunityProfile.ts",
+      "sha256": "dd8f36fc896cbf91e11f305889f4f18212270f6c5d70812e9b71b1c34791da2f"
+    },
+    {
+      "path": "sdk/ontology/objects/ControlGap.ts",
+      "sha256": "e8029fe37b04c381ca9c74fdfbbc6ddd8600577f162fc5caba92add52a01ce20"
+    },
+    {
+      "path": "sdk/ontology/objects/ProtocolNamespace.ts",
+      "sha256": "2552f7148c9973a6beadb3b81c4ef820f7bdb287e9ede269a14c81d42beaaa79"
+    },
+    {
+      "path": "sdk/ontology/objects/RemediationWorkflow.ts",
+      "sha256": "1a5dbb9fbe4832205de56cebb66d5e99ecdad389305c437b1d941de0ab4caa50"
+    },
+    {
+      "path": "sdk/ontology/objects/SecurityPostureAssessment.ts",
+      "sha256": "adcc08cd0d271aea8be459ddc7ec5af05ae6a47e68d823c97646b9595b90b96b"
+    },
+    {
+      "path": "sdk/ontology/objects/ServicePlaneActor.ts",
+      "sha256": "a0e4fe90878d1c1c93f4ad836be41dda1756af0c5c075eb7f87c5b616ae92365"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

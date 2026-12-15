@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-nist
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nistpostureactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-nist")
+  (:iri-base "https://itonami.cloud/ns/nist-posture-actor#")
+
+  (class :nist-posture-actor/SecurityPostureAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:nist-posture-actor/DomainGovernedArtifact])
+    (:primary-key :nist-posture-actor/entityId)
+    (:required [:nist-posture-actor/entityId :nist-posture-actor/assessmentDate :nist-posture-actor/overallScore :nist-posture-actor/frameworkVersion :nist-posture-actor/isComplete])
+    (:invariant "isComplete == true implies all linked ControlGap.isResolved == true")
+    (:meaning "Enforces that a SecurityPostureAssessment cannot be marked complete while any associated ControlGap remains unresolved."))
+
+  (class :nist-posture-actor/ControlGap
+    (:extends [:kotoba/Resource])
+    (:implements [:nist-posture-actor/DomainGovernedArtifact])
+    (:primary-key :nist-posture-actor/entityId)
+    (:required [:nist-posture-actor/entityId :nist-posture-actor/controlId :nist-posture-actor/severity :nist-posture-actor/remediationDeadline :nist-posture-actor/isResolved])
+    (:invariant "count(active ProtocolNamespace linked to actor) == 1")
+    (:meaning "Guarantees that each ServicePlaneActor resolves to exactly one active ProtocolNamespace at any point in time."))
+
+  (class :nist-posture-actor/CommunityProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:nist-posture-actor/DomainGovernedArtifact])
+    (:primary-key :nist-posture-actor/entityId)
+    (:required [:nist-posture-actor/entityId :nist-posture-actor/profileName :nist-posture-actor/maturityLevel :nist-posture-actor/applicableControlCount :nist-posture-actor/isActive])
+    (:invariant "workflowState in [in-progress, verification] implies assignedActor.isOperational == true")
+    (:meaning "Ensures a RemediationWorkflow is always bound to an operational ServicePlaneActor before execution begins."))
+
+  (class :nist-posture-actor/ServicePlaneActor
+    (:extends [:kotoba/Resource])
+    (:implements [:nist-posture-actor/DomainGovernedArtifact])
+    (:primary-key :nist-posture-actor/entityId)
+    (:required [:nist-posture-actor/entityId :nist-posture-actor/actorName :nist-posture-actor/didIdentifier :nist-posture-actor/lastHeartbeat :nist-posture-actor/isOperational])
+    (:invariant "all linked ControlGap.controlId in profile.applicableControlSet")
+    (:meaning "Validates that all ControlGaps linked to a CommunityProfile fall within its applicable control count and maturity level."))
+
+  (class :nist-posture-actor/ProtocolNamespace
+    (:extends [:kotoba/Resource])
+    (:implements [:nist-posture-actor/DomainGovernedArtifact])
+    (:primary-key :nist-posture-actor/entityId)
+    (:required [:nist-posture-actor/entityId :nist-posture-actor/namespacePrefix :nist-posture-actor/isLegacy :nist-posture-actor/registrationDate :nist-posture-actor/routingWeight])
+    (:invariant "new actor binding requires target ProtocolNamespace.isLegacy == false")
+    (:meaning "Prevents new ServicePlaneActor registrations from binding to a ProtocolNamespace marked as legacy."))
+
+  (class :nist-posture-actor/RemediationWorkflow
+    (:extends [:kotoba/Resource])
+    (:implements [:nist-posture-actor/DomainGovernedArtifact])
+    (:primary-key :nist-posture-actor/entityId)
+    (:required [:nist-posture-actor/entityId :nist-posture-actor/workflowState :nist-posture-actor/assignedActorId :nist-posture-actor/startedAt :nist-posture-actor/completionPercentage])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A tracked workflow for closing identified control gaps through defined remediation steps."))
+
+  (relation :nist-posture-actor/assessmentCoversGap
+    (:from :nist-posture-actor/SecurityPostureAssessment)
+    (:to :nist-posture-actor/ControlGap)
+    (:foreign-key :nist-posture-actor/entityId))
+
+  (relation :nist-posture-actor/gapAssignedToWorkflow
+    (:from :nist-posture-actor/ControlGap)
+    (:to :nist-posture-actor/RemediationWorkflow)
+    (:foreign-key :nist-posture-actor/entityId))
+
+  (relation :nist-posture-actor/workflowExecutedByActor
+    (:from :nist-posture-actor/RemediationWorkflow)
+    (:to :nist-posture-actor/ServicePlaneActor)
+    (:foreign-key :nist-posture-actor/entityId))
+
+  (relation :nist-posture-actor/profileDefinesScope
+    (:from :nist-posture-actor/CommunityProfile)
+    (:to :nist-posture-actor/ControlGap)
+    (:foreign-key :nist-posture-actor/entityId))
+
+  (relation :nist-posture-actor/actorResolvesNamespace
+    (:from :nist-posture-actor/ServicePlaneActor)
+    (:to :nist-posture-actor/ProtocolNamespace)
+    (:foreign-key :nist-posture-actor/entityId))
+
+  (action :nist-posture-actor/initiate-posture-assessment
+    (:target :nist-posture-actor/SecurityPostureAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new SecurityPostureAssessment record and begins control evaluation against the specified framework version."))
+
+  (action :nist-posture-actor/flag-control-gap
+    (:target :nist-posture-actor/ControlGap)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a newly identified deficiency between current implementation and a required framework control."))
+
+  (action :nist-posture-actor/launch-remediation-workflow
+    (:target :nist-posture-actor/RemediationWorkflow)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a tracked remediation workflow for a flagged control gap and assigns a responsible actor."))
+
+  (action :nist-posture-actor/register-community-profile
+    (:target :nist-posture-actor/CommunityProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new CMMC community profile with its applicable control subset and maturity level."))
+
+  (action :nist-posture-actor/deactivate-protocol-namespace
+    (:target :nist-posture-actor/ProtocolNamespace)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a protocol namespace as legacy or inactive, halting new routing assignments."))
+
+)
