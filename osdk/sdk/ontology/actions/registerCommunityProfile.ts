@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCommunityProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    applicableControlCount: {
-      displayName: 'ApplicableControlCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coordinationLevel: {
+      displayName: 'CoordinationLevel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,16 +59,34 @@ export namespace registerCommunityProfile {
       nullable: true;
       type: 'boolean';
     };
-    maturityLevel: {
-      displayName: 'MaturityLevel';
+    memberCount: {
+      displayName: 'MemberCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     profileName: {
       displayName: 'ProfileName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +104,12 @@ export namespace registerCommunityProfile {
   };
 
   /**
-   * Registers a new CMMC community profile with its applicable control subset and maturity level.
+   * Creates a new community profile and establishes initial coordination requirements for participating actors.
    */
   export interface Params {
-    readonly applicableControlCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coordinationLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +123,15 @@ export namespace registerCommunityProfile {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly maturityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly memberCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly profileName: ActionParam.PrimitiveType<'string'>;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerCommunityProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new CMMC community profile with its applicable control subset and maturity level.
+     * Creates a new community profile and establishes initial coordination requirements for participating actors.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCommunityProfile.Params,
@@ -124,28 +156,32 @@ export namespace registerCommunityProfile {
 }
 
 /**
- * Registers a new CMMC community profile with its applicable control subset and maturity level.
+ * Creates a new community profile and establishes initial coordination requirements for participating actors.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} applicableControlCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} coordinationLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} maturityLevel
+ * @param {ActionParam.PrimitiveType<"integer">} memberCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} profileName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerCommunityProfile extends ActionDefinition<registerCommunityProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCommunityProfile';
-    description: 'Registers a new CMMC community profile with its applicable control subset and maturity level.';
+    description: 'Creates a new community profile and establishes initial coordination requirements for participating actors.';
     displayName: 'Register Community Profile';
     modifiedEntities: {
       CommunityProfile: {

@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateProtocolNamespace {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deactivatedAt: {
+      displayName: 'DeactivatedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,29 +53,35 @@ export namespace deactivateProtocolNamespace {
       nullable: false;
       type: 'string';
     };
-    isLegacy: {
-      displayName: 'IsLegacy';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    namespacePrefix: {
-      displayName: 'NamespacePrefix';
+    namespaceUri: {
+      displayName: 'NamespaceUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registrationDate: {
-      displayName: 'RegistrationDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    routingWeight: {
-      displayName: 'RoutingWeight';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,14 @@ export namespace deactivateProtocolNamespace {
   };
 
   /**
-   * Marks a protocol namespace as legacy or inactive, halting new routing assignments.
+   * Marks a protocol namespace as inactive, preventing new actor registrations under that namespace.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deactivatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -93,13 +115,15 @@ export namespace deactivateProtocolNamespace {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLegacy: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly namespacePrefix: ActionParam.PrimitiveType<'string'>;
+    readonly namespaceUri: ActionParam.PrimitiveType<'string'>;
 
-    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routingWeight?: ActionParam.PrimitiveType<'double'> | null;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace deactivateProtocolNamespace {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a protocol namespace as legacy or inactive, halting new routing assignments.
+     * Marks a protocol namespace as inactive, preventing new actor registrations under that namespace.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateProtocolNamespace.Params,
@@ -124,28 +148,31 @@ export namespace deactivateProtocolNamespace {
 }
 
 /**
- * Marks a protocol namespace as legacy or inactive, halting new routing assignments.
+ * Marks a protocol namespace as inactive, preventing new actor registrations under that namespace.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deactivatedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isLegacy
- * @param {ActionParam.PrimitiveType<"string">} namespacePrefix
- * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
- * @param {ActionParam.PrimitiveType<"double">} [routingWeight]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} namespaceUri
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateProtocolNamespace extends ActionDefinition<deactivateProtocolNamespace.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateProtocolNamespace';
-    description: 'Marks a protocol namespace as legacy or inactive, halting new routing assignments.';
+    description: 'Marks a protocol namespace as inactive, preventing new actor registrations under that namespace.';
     displayName: 'Deactivate Protocol Namespace';
     modifiedEntities: {
       ProtocolNamespace: {

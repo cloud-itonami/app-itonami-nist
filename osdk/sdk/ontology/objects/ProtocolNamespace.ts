@@ -17,29 +17,44 @@ import type {
 
 export namespace ProtocolNamespace {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deactivatedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLegacy'
-    | 'namespacePrefix'
-    | 'registrationDate'
-    | 'routingWeight'
+    | 'isActive'
+    | 'namespaceUri'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actor: $SingleLinkAccessor<ServicePlaneActor>;
+    readonly actorRecord: $SingleLinkAccessor<ServicePlaneActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeactivatedAt'
+     */
+    readonly deactivatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +82,33 @@ export namespace ProtocolNamespace {
     /**
      *   property status: active
      *
-     *   display name: 'IsLegacy'
+     *   display name: 'IsActive'
      */
-    readonly isLegacy: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NamespacePrefix'
+     *   display name: 'NamespaceUri'
      */
-    readonly namespacePrefix: $PropType['string'] | undefined;
+    readonly namespaceUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoutingWeight'
+     *   display name: 'RegisteredAt'
      */
-    readonly routingWeight: $PropType['double'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ProtocolNamespace extends $ObjectTypeDefinition {
     strictProps: ProtocolNamespace.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProtocolNamespace';
-    description: 'A namespaced protocol identity used for inter-actor communication and compatibility routing.';
+    description: 'A registered protocol namespace used for inter-service communication and identity resolution within the Itonami service plane.';
     displayName: 'Protocol Namespace';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface ProtocolNamespace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actor: $ObjectMetadata.Link<ServicePlaneActor, false>;
+      actorRecord: $ObjectMetadata.Link<ServicePlaneActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,21 @@ export interface ProtocolNamespace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeactivatedAt'
+       */
+      deactivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +217,33 @@ export interface ProtocolNamespace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLegacy'
+       *   display name: 'IsActive'
        */
-      isLegacy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NamespacePrefix'
+       *   display name: 'NamespaceUri'
        */
-      namespacePrefix: $PropertyDef<'string', 'nullable', 'single'>;
+      namespaceUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutingWeight'
+       *   display name: 'RegisteredAt'
        */
-      routingWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

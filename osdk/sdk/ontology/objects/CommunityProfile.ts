@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ControlGap } from './ControlGap.js';
+import type { ServicePlaneActor } from './ServicePlaneActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,39 @@ import type {
 
 export namespace CommunityProfile {
   export type PropertyKeys =
-    | 'applicableControlCount'
+    | 'canonicalTargetId'
+    | 'coordinationLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'maturityLevel'
+    | 'memberCount'
+    | 'ontologyVerificationState'
     | 'profileName'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gaps: ControlGap.ObjectSet;
+    readonly actorRecord: $SingleLinkAccessor<ServicePlaneActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableControlCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicableControlCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoordinationLevel'
+     */
+    readonly coordinationLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace CommunityProfile {
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'MemberCount'
      */
-    readonly maturityLevel: $PropType['integer'] | undefined;
+    readonly memberCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProfileName'
      */
     readonly profileName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface CommunityProfile extends $ObjectTypeDefinition {
     strictProps: CommunityProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunityProfile';
-    description: 'A CMMC community profile definition specifying applicable control subsets and maturity levels.';
+    description: 'A registered profile representing a community of actors sharing common compliance and coordination requirements.';
     displayName: 'Community Profile';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface CommunityProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gaps: $ObjectMetadata.Link<ControlGap, true>;
+      actorRecord: $ObjectMetadata.Link<ServicePlaneActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,15 @@ export interface CommunityProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableControlCount'
+       *   display name: 'CanonicalTargetId'
        */
-      applicableControlCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoordinationLevel'
+       */
+      coordinationLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface CommunityProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'MemberCount'
        */
-      maturityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProfileName'
        */
       profileName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

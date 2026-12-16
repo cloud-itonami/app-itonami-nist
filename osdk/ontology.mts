@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-nist under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objSecurityPostureAssessment = defineObject({
   apiName: "SecurityPostureAssessment",
   displayName: "Security Posture Assessment",
   pluralDisplayName: "Security Posture Assessments",
-  description: "A point-in-time evaluation of the Itonami service plane against NIST CSF 2.0 and CMMC L2 controls.",
+  description: "A point-in-time evaluation of an actor's compliance posture against NIST CSF 2.0 and CMMC L2 control families.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,12 +136,17 @@ export const objSecurityPostureAssessment = defineObject({
     entityId: str(),
     assessmentDate: ts(),
     overallScore: dbl(),
-    frameworkVersion: str(),
-    isComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    csfTierAchieved: str(),
+    cmmcLevel: str(),
+    isLocked: bool(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,89 +156,23 @@ export const objControlGap = defineObject({
   apiName: "ControlGap",
   displayName: "Control Gap",
   pluralDisplayName: "Control Gaps",
-  description: "An identified deficiency between current implementation and a required control in a framework.",
+  description: "An identified deficiency between current posture and a required control baseline, tracked through remediation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    controlId: str(),
+    controlFamily: str(),
     severity: str(),
     remediationDeadline: ts(),
     isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCommunityProfile = defineObject({
-  apiName: "CommunityProfile",
-  displayName: "Community Profile",
-  pluralDisplayName: "Community Profiles",
-  description: "A CMMC community profile definition specifying applicable control subsets and maturity levels.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    profileName: str(),
-    maturityLevel: int(),
-    applicableControlCount: int(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objServicePlaneActor = defineObject({
-  apiName: "ServicePlaneActor",
-  displayName: "Service Plane Actor",
-  pluralDisplayName: "Service Plane Actors",
-  description: "An actor entity within the Itonami service plane that participates in security coordination workflows.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actorName: str(),
-    didIdentifier: str(),
-    lastHeartbeat: ts(),
-    isOperational: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProtocolNamespace = defineObject({
-  apiName: "ProtocolNamespace",
-  displayName: "Protocol Namespace",
-  pluralDisplayName: "Protocol Namespaces",
-  description: "A namespaced protocol identity used for inter-actor communication and compatibility routing.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    namespacePrefix: str(),
-    isLegacy: bool(),
-    registrationDate: ts(),
-    routingWeight: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,7 +182,7 @@ export const objRemediationWorkflow = defineObject({
   apiName: "RemediationWorkflow",
   displayName: "Remediation Workflow",
   pluralDisplayName: "Remediation Workflows",
-  description: "A tracked workflow for closing identified control gaps through defined remediation steps.",
+  description: "A tracked workflow that orchestrates the closure of one or more control gaps through defined remediation steps.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -208,11 +191,93 @@ export const objRemediationWorkflow = defineObject({
     workflowState: str(),
     assignedActorId: str(),
     startedAt: ts(),
-    completionPercentage: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objProtocolNamespace = defineObject({
+  apiName: "ProtocolNamespace",
+  displayName: "Protocol Namespace",
+  pluralDisplayName: "Protocol Namespaces",
+  description: "A registered protocol namespace used for inter-service communication and identity resolution within the Itonami service plane.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    namespaceUri: str(),
+    isActive: bool(),
+    registeredAt: ts(),
+    deactivatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objServicePlaneActor = defineObject({
+  apiName: "ServicePlaneActor",
+  displayName: "Service Plane Actor",
+  pluralDisplayName: "Service Plane Actors",
+  description: "An autonomous or semi-autonomous actor operating within the Itonami service plane, bound to a protocol namespace and community profile.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorType: str(),
+    didIdentifier: str(),
+    lastHeartbeat: ts(),
+    isOperational: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCommunityProfile = defineObject({
+  apiName: "CommunityProfile",
+  displayName: "Community Profile",
+  pluralDisplayName: "Community Profiles",
+  description: "A registered profile representing a community of actors sharing common compliance and coordination requirements.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    profileName: str(),
+    memberCount: int(),
+    coordinationLevel: str(),
+    registeredAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -223,18 +288,18 @@ export const linkAssessmentCoversGap = defineLink({
   one: {
     object: objSecurityPostureAssessment,
     metadata: {
-      apiName: "gaps",
-      displayName: "gaps",
-      pluralDisplayName: "gaps",
+      apiName: "gapsIdentified",
+      displayName: "gapsIdentified",
+      pluralDisplayName: "gapsIdentified",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objControlGap,
     metadata: {
-      apiName: "assessment",
-      displayName: "assessment",
-      pluralDisplayName: "assessment",
+      apiName: "assessmentRecord",
+      displayName: "assessmentRecord",
+      pluralDisplayName: "assessmentRecord",
       visibility: "NORMAL",
     },
   },
@@ -246,104 +311,150 @@ export const linkGapAssignedToWorkflow = defineLink({
   one: {
     object: objControlGap,
     metadata: {
-      apiName: "workflows",
-      displayName: "workflows",
-      pluralDisplayName: "workflows",
+      apiName: "remediationWorkflows",
+      displayName: "remediationWorkflows",
+      pluralDisplayName: "remediationWorkflows",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRemediationWorkflow,
     metadata: {
-      apiName: "gap",
-      displayName: "gap",
-      pluralDisplayName: "gap",
+      apiName: "gapRecord",
+      displayName: "gapRecord",
+      pluralDisplayName: "gapRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWorkflowExecutedByActor = defineLink({
-  apiName: "workflowExecutedByActor",
+export const linkWorkflowAssignedToActor = defineLink({
+  apiName: "workflowAssignedToActor",
   one: {
     object: objRemediationWorkflow,
     metadata: {
-      apiName: "actors",
-      displayName: "actors",
-      pluralDisplayName: "actors",
+      apiName: "assignedWorkflows",
+      displayName: "assignedWorkflows",
+      pluralDisplayName: "assignedWorkflows",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objServicePlaneActor,
     metadata: {
-      apiName: "workflow",
-      displayName: "workflow",
-      pluralDisplayName: "workflow",
+      apiName: "workflowRecord",
+      displayName: "workflowRecord",
+      pluralDisplayName: "workflowRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProfileDefinesScope = defineLink({
-  apiName: "profileDefinesScope",
-  one: {
-    object: objCommunityProfile,
-    metadata: {
-      apiName: "gaps",
-      displayName: "gaps",
-      pluralDisplayName: "gaps",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objControlGap,
-    metadata: {
-      apiName: "profile",
-      displayName: "profile",
-      pluralDisplayName: "profile",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkActorResolvesNamespace = defineLink({
-  apiName: "actorResolvesNamespace",
+export const linkActorBoundToNamespace = defineLink({
+  apiName: "actorBoundToNamespace",
   one: {
     object: objServicePlaneActor,
     metadata: {
-      apiName: "namespaces",
-      displayName: "namespaces",
-      pluralDisplayName: "namespaces",
+      apiName: "boundNamespaces",
+      displayName: "boundNamespaces",
+      pluralDisplayName: "boundNamespaces",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProtocolNamespace,
     metadata: {
-      apiName: "actor",
-      displayName: "actor",
-      pluralDisplayName: "actor",
+      apiName: "actorRecord",
+      displayName: "actorRecord",
+      pluralDisplayName: "actorRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkActorMemberOfCommunity = defineLink({
+  apiName: "actorMemberOfCommunity",
+  one: {
+    object: objServicePlaneActor,
+    metadata: {
+      apiName: "communityMemberships",
+      displayName: "communityMemberships",
+      pluralDisplayName: "communityMemberships",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityProfile,
+    metadata: {
+      apiName: "actorRecord",
+      displayName: "actorRecord",
+      pluralDisplayName: "actorRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "nistSecurityPostureToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "nistSecurityPostureGovernedRecords",
+      displayName: "nistSecurityPostureGovernedRecords",
+      pluralDisplayName: "nistSecurityPostureGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSecurityPostureAssessment,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "nistSecurityPostureToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "nistSecurityPostureDomainItems",
+      displayName: "nistSecurityPostureDomainItems",
+      pluralDisplayName: "nistSecurityPostureDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSecurityPostureAssessment,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionInitiatePostureAssessment = defineCreateObjectAction({
   objectType: objSecurityPostureAssessment,
   apiName: "initiate-posture-assessment",
   displayName: "Initiate Posture Assessment",
-  description: "Creates a new SecurityPostureAssessment record and begins control evaluation against the specified framework version.",
+  description: "Creates a new SecurityPostureAssessment record and begins evaluation against NIST CSF 2.0 and CMMC L2 baselines.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     assessmentDate: reqTs(),
     overallScore: reqDbl(),
-    frameworkVersion: reqStr(),
+    csfTierAchieved: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,11 +467,11 @@ export const actionFlagControlGap = defineCreateObjectAction({
   objectType: objControlGap,
   apiName: "flag-control-gap",
   displayName: "Flag Control Gap",
-  description: "Records a newly identified deficiency between current implementation and a required framework control.",
+  description: "Registers a newly identified control gap against the current posture assessment with severity and deadline metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    controlId: reqStr(),
+    controlFamily: reqStr(),
     severity: reqStr(),
     remediationDeadline: reqTs(),
     egressPermitted: reqBool(),
@@ -375,7 +486,7 @@ export const actionLaunchRemediationWorkflow = defineCreateObjectAction({
   objectType: objRemediationWorkflow,
   apiName: "launch-remediation-workflow",
   displayName: "Launch Remediation Workflow",
-  description: "Initiates a tracked remediation workflow for a flagged control gap and assigns a responsible actor.",
+  description: "Initiates a remediation workflow for one or more flagged control gaps and assigns a responsible service-plane actor.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -390,17 +501,17 @@ export const actionLaunchRemediationWorkflow = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterCommunityProfile = defineCreateObjectAction({
-  objectType: objCommunityProfile,
-  apiName: "register-community-profile",
-  displayName: "Register Community Profile",
-  description: "Registers a new CMMC community profile with its applicable control subset and maturity level.",
+export const actionDeactivateProtocolNamespace = defineCreateObjectAction({
+  objectType: objProtocolNamespace,
+  apiName: "deactivate-protocol-namespace",
+  displayName: "Deactivate Protocol Namespace",
+  description: "Marks a protocol namespace as inactive, preventing new actor registrations under that namespace.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    profileName: reqStr(),
-    maturityLevel: reqInt(),
-    applicableControlCount: reqInt(),
+    namespaceUri: reqStr(),
+    isActive: reqBool(),
+    registeredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -409,17 +520,17 @@ export const actionRegisterCommunityProfile = defineCreateObjectAction({
   },
 });
 
-export const actionDeactivateProtocolNamespace = defineCreateObjectAction({
-  objectType: objProtocolNamespace,
-  apiName: "deactivate-protocol-namespace",
-  displayName: "Deactivate Protocol Namespace",
-  description: "Marks a protocol namespace as legacy or inactive, halting new routing assignments.",
+export const actionRegisterCommunityProfile = defineCreateObjectAction({
+  objectType: objCommunityProfile,
+  apiName: "register-community-profile",
+  displayName: "Register Community Profile",
+  description: "Creates a new community profile and establishes initial coordination requirements for participating actors.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    namespacePrefix: reqStr(),
-    isLegacy: reqBool(),
-    registrationDate: reqTs(),
+    profileName: reqStr(),
+    memberCount: reqInt(),
+    coordinationLevel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

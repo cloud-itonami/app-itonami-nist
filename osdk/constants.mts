@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-nist" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-nist-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.nistpostureactor" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.nistsecurityposture" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiNist" as const;
-export const ONTOLOGY_DISPLAY_NAME = "NIST Security Posture Actor" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for NIST CSF 2.0, CMMC L2, and community-profile coordination workflows across the Itonami service plane." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/nist-posture-actor-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "NIST Security Posture Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for NIST CSF 2.0, CMMC L2, and community-profile coordination across the Itonami service plane, covering posture assessments, control gaps, remediation workflows, protocol namespaces" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "nistSecurityPostureToRepositoryAnchor",
+    "fromObject": "SecurityPostureAssessment",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "nistSecurityPostureToCanonicalParent",
+    "fromObject": "SecurityPostureAssessment",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/nist-security-posture-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -19,10 +41,10 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "SecurityPostureAssessment": "entityId",
   "ControlGap": "entityId",
-  "CommunityProfile": "entityId",
-  "ServicePlaneActor": "entityId",
+  "RemediationWorkflow": "entityId",
   "ProtocolNamespace": "entityId",
-  "RemediationWorkflow": "entityId"
+  "ServicePlaneActor": "entityId",
+  "CommunityProfile": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "initiate-posture-assessment": {
@@ -37,12 +59,12 @@ export const ACTION_BINDINGS = {
     "objectType": "RemediationWorkflow",
     "primaryKey": "entityId"
   },
-  "register-community-profile": {
-    "objectType": "CommunityProfile",
-    "primaryKey": "entityId"
-  },
   "deactivate-protocol-namespace": {
     "objectType": "ProtocolNamespace",
+    "primaryKey": "entityId"
+  },
+  "register-community-profile": {
+    "objectType": "CommunityProfile",
     "primaryKey": "entityId"
   }
 } as const;
