@@ -19,20 +19,23 @@ import type {
 export namespace RemediationWorkflow {
   export type PropertyKeys =
     | 'assignedActorId'
-    | 'completionPercentage'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'startedAt'
     | 'updatedAt'
     | 'validationDigest'
     | 'workflowState';
 
   export interface Links {
-    readonly actors: ServicePlaneActor.ObjectSet;
-    readonly gap: $SingleLinkAccessor<ControlGap>;
+    readonly assignedWorkflows: ServicePlaneActor.ObjectSet;
+    readonly gapRecord: $SingleLinkAccessor<ControlGap>;
   }
 
   export interface Props {
@@ -45,9 +48,15 @@ export namespace RemediationWorkflow {
     /**
      *   property status: active
      *
-     *   display name: 'CompletionPercentage'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completionPercentage: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,6 +87,18 @@ export namespace RemediationWorkflow {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface RemediationWorkflow extends $ObjectTypeDefinition {
     strictProps: RemediationWorkflow.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RemediationWorkflow';
-    description: 'A tracked workflow for closing identified control gaps through defined remediation steps.';
+    description: 'A tracked workflow that orchestrates the closure of one or more control gaps through defined remediation steps.';
     displayName: 'Remediation Workflow';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface RemediationWorkflow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actors: $ObjectMetadata.Link<ServicePlaneActor, true>;
-      gap: $ObjectMetadata.Link<ControlGap, false>;
+      assignedWorkflows: $ObjectMetadata.Link<ServicePlaneActor, true>;
+      gapRecord: $ObjectMetadata.Link<ControlGap, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,9 +184,15 @@ export interface RemediationWorkflow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletionPercentage'
+       *   display name: 'CanonicalTargetId'
        */
-      completionPercentage: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,6 +223,18 @@ export interface RemediationWorkflow extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

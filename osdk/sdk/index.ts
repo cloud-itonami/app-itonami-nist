@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CommunityProfile,
   ControlGap,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ProtocolNamespace,
   RemediationWorkflow,
   SecurityPostureAssessment,

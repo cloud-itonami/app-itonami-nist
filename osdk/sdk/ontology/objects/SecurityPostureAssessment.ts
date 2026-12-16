@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ControlGap } from './ControlGap.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +20,26 @@ import type {
 export namespace SecurityPostureAssessment {
   export type PropertyKeys =
     | 'assessmentDate'
+    | 'canonicalTargetId'
+    | 'cmmcLevel'
     | 'createdAt'
+    | 'csfTierAchieved'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameworkVersion'
     | 'governanceStatus'
-    | 'isComplete'
+    | 'isLocked'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
     | 'overallScore'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gaps: ControlGap.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly gapsIdentified: ControlGap.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -43,9 +52,27 @@ export namespace SecurityPostureAssessment {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CmmcLevel'
+     */
+    readonly cmmcLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CsfTierAchieved'
+     */
+    readonly csfTierAchieved: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +94,39 @@ export namespace SecurityPostureAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'FrameworkVersion'
-     */
-    readonly frameworkVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'IsLocked'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly isLocked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OverallScore'
      */
     readonly overallScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +169,7 @@ export interface SecurityPostureAssessment extends $ObjectTypeDefinition {
     strictProps: SecurityPostureAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SecurityPostureAssessment';
-    description: 'A point-in-time evaluation of the Itonami service plane against NIST CSF 2.0 and CMMC L2 controls.';
+    description: "A point-in-time evaluation of an actor's compliance posture against NIST CSF 2.0 and CMMC L2 control families.";
     displayName: 'Security Posture Assessment';
     icon: {
       type: 'blueprint';
@@ -139,13 +178,15 @@ export interface SecurityPostureAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gaps: $ObjectMetadata.Link<ControlGap, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      gapsIdentified: $ObjectMetadata.Link<ControlGap, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +201,27 @@ export interface SecurityPostureAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CmmcLevel'
+       */
+      cmmcLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CsfTierAchieved'
+       */
+      csfTierAchieved: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +243,39 @@ export interface SecurityPostureAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameworkVersion'
-       */
-      frameworkVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'IsLocked'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OverallScore'
        */
       overallScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

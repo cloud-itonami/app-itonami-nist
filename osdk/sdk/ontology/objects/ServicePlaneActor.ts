@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RemediationWorkflow } from './RemediationWorkflow.js';
 import type { ProtocolNamespace } from './ProtocolNamespace.js';
+import type { CommunityProfile } from './CommunityProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +19,8 @@ import type {
 
 export namespace ServicePlaneActor {
   export type PropertyKeys =
-    | 'actorName'
+    | 'actorType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'didIdentifier'
     | 'egressPermitted'
@@ -27,21 +29,30 @@ export namespace ServicePlaneActor {
     | 'governanceStatus'
     | 'isOperational'
     | 'lastHeartbeat'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly namespaces: ProtocolNamespace.ObjectSet;
-    readonly workflow: $SingleLinkAccessor<RemediationWorkflow>;
+    readonly boundNamespaces: ProtocolNamespace.ObjectSet;
+    readonly communityMemberships: CommunityProfile.ObjectSet;
+    readonly workflowRecord: $SingleLinkAccessor<RemediationWorkflow>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'ActorType'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly actorType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,6 +104,18 @@ export namespace ServicePlaneActor {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -132,7 +155,7 @@ export interface ServicePlaneActor extends $ObjectTypeDefinition {
     strictProps: ServicePlaneActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServicePlaneActor';
-    description: 'An actor entity within the Itonami service plane that participates in security coordination workflows.';
+    description: 'An autonomous or semi-autonomous actor operating within the Itonami service plane, bound to a protocol namespace and community profile.';
     displayName: 'Service Plane Actor';
     icon: {
       type: 'blueprint';
@@ -141,14 +164,15 @@ export interface ServicePlaneActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      namespaces: $ObjectMetadata.Link<ProtocolNamespace, true>;
-      workflow: $ObjectMetadata.Link<RemediationWorkflow, false>;
+      boundNamespaces: $ObjectMetadata.Link<ProtocolNamespace, true>;
+      communityMemberships: $ObjectMetadata.Link<CommunityProfile, true>;
+      workflowRecord: $ObjectMetadata.Link<RemediationWorkflow, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +181,15 @@ export interface ServicePlaneActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'ActorType'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      actorType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +238,18 @@ export interface ServicePlaneActor extends $ObjectTypeDefinition {
        *   display name: 'LastHeartbeat'
        */
       lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

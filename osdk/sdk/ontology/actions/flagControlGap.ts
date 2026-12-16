@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagControlGap {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    controlId: {
-      displayName: 'ControlId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    controlFamily: {
+      displayName: 'ControlFamily';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,11 +59,23 @@ export namespace flagControlGap {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     remediationDeadline: {
       displayName: 'RemediationDeadline';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     severity: {
       displayName: 'Severity';
@@ -80,10 +98,12 @@ export namespace flagControlGap {
   };
 
   /**
-   * Records a newly identified deficiency between current implementation and a required framework control.
+   * Registers a newly identified control gap against the current posture assessment with severity and deadline metadata.
    */
   export interface Params {
-    readonly controlId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly controlFamily: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +117,11 @@ export namespace flagControlGap {
 
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly remediationDeadline: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly severity: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace flagControlGap {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a newly identified deficiency between current implementation and a required framework control.
+     * Registers a newly identified control gap against the current posture assessment with severity and deadline metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagControlGap.Params,
@@ -124,20 +148,23 @@ export namespace flagControlGap {
 }
 
 /**
- * Records a newly identified deficiency between current implementation and a required framework control.
+ * Registers a newly identified control gap against the current posture assessment with severity and deadline metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} controlId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} controlFamily
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} remediationDeadline
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace flagControlGap {
 export interface flagControlGap extends ActionDefinition<flagControlGap.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagControlGap';
-    description: 'Records a newly identified deficiency between current implementation and a required framework control.';
+    description: 'Registers a newly identified control gap against the current posture assessment with severity and deadline metadata.';
     displayName: 'Flag Control Gap';
     modifiedEntities: {
       ControlGap: {

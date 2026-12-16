@@ -2,7 +2,7 @@
   "actionTypes": {
     "deactivate-protocol-namespace": {
       "apiName": "deactivate-protocol-namespace",
-      "description": "Marks a protocol namespace as legacy or inactive, halting new routing assignments.",
+      "description": "Marks a protocol namespace as inactive, preventing new actor registrations under that namespace.",
       "displayName": "Deactivate Protocol Namespace",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,6 +27,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deactivatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeactivatedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -100,39 +118,48 @@
             }
           }
         },
-        "isLegacy": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLegacy",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "namespacePrefix": {
+        "namespaceUri": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NamespacePrefix",
+          "displayName": "NamespaceUri",
           "required": true,
           "typeClasses": []
         },
-        "registrationDate": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegistrationDate",
+          "displayName": "RegisteredAt",
           "required": true,
           "typeClasses": []
         },
-        "routingWeight": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RoutingWeight",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "flag-control-gap": {
       "apiName": "flag-control-gap",
-      "description": "Records a newly identified deficiency between current implementation and a required framework control.",
+      "description": "Registers a newly identified control gap against the current posture assessment with severity and deadline metadata.",
       "displayName": "Flag Control Gap",
       "operations": [
         {
@@ -169,12 +196,21 @@
         }
       ],
       "parameters": {
-        "controlId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ControlId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "controlFamily": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ControlFamily",
           "required": true,
           "typeClasses": []
         },
@@ -276,6 +312,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "remediationDeadline": {
           "dataType": {
             "type": "timestamp"
@@ -283,6 +328,15 @@
           "description": "",
           "displayName": "RemediationDeadline",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "severity": {
@@ -318,7 +372,7 @@
     },
     "initiate-posture-assessment": {
       "apiName": "initiate-posture-assessment",
-      "description": "Creates a new SecurityPostureAssessment record and begins control evaluation against the specified framework version.",
+      "description": "Creates a new SecurityPostureAssessment record and begins evaluation against NIST CSF 2.0 and CMMC L2 baselines.",
       "displayName": "Initiate Posture Assessment",
       "operations": [
         {
@@ -336,12 +390,39 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cmmcLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CmmcLevel",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "csfTierAchieved": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CsfTierAchieved",
           "required": true,
           "typeClasses": []
         },
@@ -390,15 +471,6 @@
             }
           }
         },
-        "frameworkVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FrameworkVersion",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -434,12 +506,30 @@
             }
           }
         },
-        "isComplete": {
+        "isLocked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsComplete",
+          "displayName": "IsLocked",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -450,6 +540,15 @@
           "description": "",
           "displayName": "OverallScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +575,7 @@
     },
     "launch-remediation-workflow": {
       "apiName": "launch-remediation-workflow",
-      "description": "Initiates a tracked remediation workflow for a flagged control gap and assigns a responsible actor.",
+      "description": "Initiates a remediation workflow for one or more flagged control gaps and assigns a responsible service-plane actor.",
       "displayName": "Launch Remediation Workflow",
       "operations": [
         {
@@ -494,12 +593,21 @@
           "required": true,
           "typeClasses": []
         },
-        "completionPercentage": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletionPercentage",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
           "required": false,
           "typeClasses": []
         },
@@ -591,6 +699,24 @@
               }
             }
           }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "startedAt": {
           "dataType": {
@@ -634,7 +760,7 @@
     },
     "register-community-profile": {
       "apiName": "register-community-profile",
-      "description": "Registers a new CMMC community profile with its applicable control subset and maturity level.",
+      "description": "Creates a new community profile and establishes initial coordination requirements for participating actors.",
       "displayName": "Register Community Profile",
       "operations": [
         {
@@ -643,12 +769,21 @@
         }
       ],
       "parameters": {
-        "applicableControlCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ApplicableControlCount",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coordinationLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CoordinationLevel",
           "required": true,
           "typeClasses": []
         },
@@ -750,13 +885,22 @@
           "required": false,
           "typeClasses": []
         },
-        "maturityLevel": {
+        "memberCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MaturityLevel",
+          "displayName": "MemberCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "profileName": {
@@ -766,6 +910,24 @@
           "description": "",
           "displayName": "ProfileName",
           "required": true,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-nist under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CommunityProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,11 +1066,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "gaps",
-          "cardinality": "MANY",
-          "displayName": "gaps",
-          "linkTypeRid": "ri.CommunityProfile.profile-defines-scope.ControlGap",
-          "objectTypeApiName": "ControlGap",
+          "apiName": "actorRecord",
+          "cardinality": "ONE",
+          "displayName": "actorRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ServicePlaneActor.actor-member-of-community.CommunityProfile",
+          "objectTypeApiName": "ServicePlaneActor",
           "status": "ACTIVE"
         }
       ],
@@ -924,7 +1079,7 @@
         "aliases": [],
         "apiName": "CommunityProfile",
         "datasources": [],
-        "description": "A CMMC community profile definition specifying applicable control subsets and maturity levels.",
+        "description": "A registered profile representing a community of actors sharing common compliance and coordination requirements.",
         "displayName": "Community Profile",
         "icon": {
           "color": "#2D72D2",
@@ -934,12 +1089,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "applicableControlCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ApplicableControlCount",
-            "rid": "ri.CommunityProfile.applicableControlCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommunityProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coordinationLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CoordinationLevel",
+            "rid": "ri.CommunityProfile.coordinationLevel",
             "status": {
               "type": "active"
             },
@@ -1018,12 +1185,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maturityLevel": {
+          "memberCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MaturityLevel",
-            "rid": "ri.CommunityProfile.maturityLevel",
+            "displayName": "MemberCount",
+            "rid": "ri.CommunityProfile.memberCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommunityProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1036,6 +1215,30 @@
             },
             "displayName": "ProfileName",
             "rid": "ri.CommunityProfile.profileName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.CommunityProfile.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommunityProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1076,7 +1279,7 @@
     "ControlGap": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1085,29 +1288,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "assessment",
+          "apiName": "assessmentRecord",
           "cardinality": "ONE",
-          "displayName": "assessment",
+          "displayName": "assessmentRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SecurityPostureAssessment.assessment-covers-gap.ControlGap",
           "objectTypeApiName": "SecurityPostureAssessment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "workflows",
+          "apiName": "remediationWorkflows",
           "cardinality": "MANY",
-          "displayName": "workflows",
+          "displayName": "remediationWorkflows",
           "linkTypeRid": "ri.ControlGap.gap-assigned-to-workflow.RemediationWorkflow",
           "objectTypeApiName": "RemediationWorkflow",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommunityProfile.profile-defines-scope.ControlGap",
-          "objectTypeApiName": "CommunityProfile",
           "status": "ACTIVE"
         }
       ],
@@ -1115,7 +1309,7 @@
         "aliases": [],
         "apiName": "ControlGap",
         "datasources": [],
-        "description": "An identified deficiency between current implementation and a required control in a framework.",
+        "description": "An identified deficiency between current posture and a required control baseline, tracked through remediation.",
         "displayName": "Control Gap",
         "icon": {
           "color": "#2D72D2",
@@ -1125,12 +1319,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "controlId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ControlId",
-            "rid": "ri.ControlGap.controlId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ControlGap.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "controlFamily": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ControlFamily",
+            "rid": "ri.ControlGap.controlFamily",
             "status": {
               "type": "active"
             },
@@ -1209,12 +1415,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ControlGap.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "remediationDeadline": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RemediationDeadline",
             "rid": "ri.ControlGap.remediationDeadline",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ControlGap.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1267,7 +1497,7 @@
     "ProtocolNamespace": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1276,11 +1506,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "actor",
+          "apiName": "actorRecord",
           "cardinality": "ONE",
-          "displayName": "actor",
+          "displayName": "actorRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServicePlaneActor.actor-resolves-namespace.ProtocolNamespace",
+          "linkTypeRid": "ri.ServicePlaneActor.actor-bound-to-namespace.ProtocolNamespace",
           "objectTypeApiName": "ServicePlaneActor",
           "status": "ACTIVE"
         }
@@ -1289,7 +1519,7 @@
         "aliases": [],
         "apiName": "ProtocolNamespace",
         "datasources": [],
-        "description": "A namespaced protocol identity used for inter-actor communication and compatibility routing.",
+        "description": "A registered protocol namespace used for inter-service communication and identity resolution within the Itonami service plane.",
         "displayName": "Protocol Namespace",
         "icon": {
           "color": "#2D72D2",
@@ -1299,12 +1529,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProtocolNamespace.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ProtocolNamespace.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deactivatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeactivatedAt",
+            "rid": "ri.ProtocolNamespace.deactivatedAt",
             "status": {
               "type": "active"
             },
@@ -1359,48 +1613,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLegacy": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLegacy",
-            "rid": "ri.ProtocolNamespace.isLegacy",
+            "displayName": "IsActive",
+            "rid": "ri.ProtocolNamespace.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "namespacePrefix": {
+          "namespaceUri": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NamespacePrefix",
-            "rid": "ri.ProtocolNamespace.namespacePrefix",
+            "displayName": "NamespaceUri",
+            "rid": "ri.ProtocolNamespace.namespaceUri",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationDate": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProtocolNamespace.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegistrationDate",
-            "rid": "ri.ProtocolNamespace.registrationDate",
+            "displayName": "RegisteredAt",
+            "rid": "ri.ProtocolNamespace.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routingWeight": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RoutingWeight",
-            "rid": "ri.ProtocolNamespace.routingWeight",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProtocolNamespace.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1441,7 +1707,7 @@
     "RemediationWorkflow": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1450,19 +1716,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "gap",
+          "apiName": "gapRecord",
           "cardinality": "ONE",
-          "displayName": "gap",
+          "displayName": "gapRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ControlGap.gap-assigned-to-workflow.RemediationWorkflow",
           "objectTypeApiName": "ControlGap",
           "status": "ACTIVE"
         },
         {
-          "apiName": "actors",
+          "apiName": "assignedWorkflows",
           "cardinality": "MANY",
-          "displayName": "actors",
-          "linkTypeRid": "ri.RemediationWorkflow.workflow-executed-by-actor.ServicePlaneActor",
+          "displayName": "assignedWorkflows",
+          "linkTypeRid": "ri.RemediationWorkflow.workflow-assigned-to-actor.ServicePlaneActor",
           "objectTypeApiName": "ServicePlaneActor",
           "status": "ACTIVE"
         }
@@ -1471,7 +1737,7 @@
         "aliases": [],
         "apiName": "RemediationWorkflow",
         "datasources": [],
-        "description": "A tracked workflow for closing identified control gaps through defined remediation steps.",
+        "description": "A tracked workflow that orchestrates the closure of one or more control gaps through defined remediation steps.",
         "displayName": "Remediation Workflow",
         "icon": {
           "color": "#2D72D2",
@@ -1493,12 +1759,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "completionPercentage": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CompletionPercentage",
-            "rid": "ri.RemediationWorkflow.completionPercentage",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RemediationWorkflow.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.RemediationWorkflow.completedAt",
             "status": {
               "type": "active"
             },
@@ -1565,6 +1843,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RemediationWorkflow.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RemediationWorkflow.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "startedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1623,7 +1925,7 @@
     "SecurityPostureAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1632,11 +1934,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "gaps",
+          "apiName": "gapsIdentified",
           "cardinality": "MANY",
-          "displayName": "gaps",
+          "displayName": "gapsIdentified",
           "linkTypeRid": "ri.SecurityPostureAssessment.assessment-covers-gap.ControlGap",
           "objectTypeApiName": "ControlGap",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.nist-security-posture-to-repository-anchor.SecurityPostureAssessment",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.nist-security-posture-to-canonical-parent.SecurityPostureAssessment",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1644,7 +1964,7 @@
         "aliases": [],
         "apiName": "SecurityPostureAssessment",
         "datasources": [],
-        "description": "A point-in-time evaluation of the Itonami service plane against NIST CSF 2.0 and CMMC L2 controls.",
+        "description": "A point-in-time evaluation of an actor's compliance posture against NIST CSF 2.0 and CMMC L2 control families.",
         "displayName": "Security Posture Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1666,12 +1986,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SecurityPostureAssessment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cmmcLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CmmcLevel",
+            "rid": "ri.SecurityPostureAssessment.cmmcLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SecurityPostureAssessment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "csfTierAchieved": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CsfTierAchieved",
+            "rid": "ri.SecurityPostureAssessment.csfTierAchieved",
             "status": {
               "type": "active"
             },
@@ -1714,18 +2070,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameworkVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FrameworkVersion",
-            "rid": "ri.SecurityPostureAssessment.frameworkVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1738,12 +2082,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isComplete": {
+          "isLocked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsComplete",
-            "rid": "ri.SecurityPostureAssessment.isComplete",
+            "displayName": "IsLocked",
+            "rid": "ri.SecurityPostureAssessment.isLocked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.SecurityPostureAssessment.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SecurityPostureAssessment.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1756,6 +2124,18 @@
             },
             "displayName": "OverallScore",
             "rid": "ri.SecurityPostureAssessment.overallScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SecurityPostureAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1796,7 +2176,7 @@
     "ServicePlaneActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1805,20 +2185,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "workflow",
+          "apiName": "workflowRecord",
           "cardinality": "ONE",
-          "displayName": "workflow",
+          "displayName": "workflowRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RemediationWorkflow.workflow-executed-by-actor.ServicePlaneActor",
+          "linkTypeRid": "ri.RemediationWorkflow.workflow-assigned-to-actor.ServicePlaneActor",
           "objectTypeApiName": "RemediationWorkflow",
           "status": "ACTIVE"
         },
         {
-          "apiName": "namespaces",
+          "apiName": "boundNamespaces",
           "cardinality": "MANY",
-          "displayName": "namespaces",
-          "linkTypeRid": "ri.ServicePlaneActor.actor-resolves-namespace.ProtocolNamespace",
+          "displayName": "boundNamespaces",
+          "linkTypeRid": "ri.ServicePlaneActor.actor-bound-to-namespace.ProtocolNamespace",
           "objectTypeApiName": "ProtocolNamespace",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "communityMemberships",
+          "cardinality": "MANY",
+          "displayName": "communityMemberships",
+          "linkTypeRid": "ri.ServicePlaneActor.actor-member-of-community.CommunityProfile",
+          "objectTypeApiName": "CommunityProfile",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +2214,7 @@
         "aliases": [],
         "apiName": "ServicePlaneActor",
         "datasources": [],
-        "description": "An actor entity within the Itonami service plane that participates in security coordination workflows.",
+        "description": "An autonomous or semi-autonomous actor operating within the Itonami service plane, bound to a protocol namespace and community profile.",
         "displayName": "Service Plane Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1836,12 +2224,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorName": {
+          "actorType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorName",
-            "rid": "ri.ServicePlaneActor.actorName",
+            "displayName": "ActorType",
+            "rid": "ri.ServicePlaneActor.actorType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServicePlaneActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1944,6 +2344,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServicePlaneActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServicePlaneActor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1974,54 +2398,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "nistSecurityPostureGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "nistSecurityPostureGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.nist-security-posture-to-repository-anchor.SecurityPostureAssessment",
+          "objectTypeApiName": "SecurityPostureAssessment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "nistSecurityPostureDomainItems",
+          "cardinality": "MANY",
+          "displayName": "nistSecurityPostureDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.nist-security-posture-to-canonical-parent.SecurityPostureAssessment",
+          "objectTypeApiName": "SecurityPostureAssessment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNist",
-    "description": "Ontology for NIST CSF 2.0, CMMC L2, and community-profile coordination workflows across the Itonami service plane.",
-    "displayName": "NIST Security Posture Actor",
+    "description": "Governed ontology for NIST CSF 2.0, CMMC L2, and community-profile coordination across the Itonami service plane, covering posture assessments, control gaps, remediation workflows, protocol namespaces",
+    "displayName": "NIST Security Posture Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-nist-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

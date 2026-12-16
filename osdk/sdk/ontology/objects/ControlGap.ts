@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SecurityPostureAssessment } from './SecurityPostureAssessment.js';
 import type { RemediationWorkflow } from './RemediationWorkflow.js';
-import type { CommunityProfile } from './CommunityProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +18,39 @@ import type {
 
 export namespace ControlGap {
   export type PropertyKeys =
-    | 'controlId'
+    | 'canonicalTargetId'
+    | 'controlFamily'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
+    | 'ontologyVerificationState'
     | 'remediationDeadline'
+    | 'repositoryAnchorId'
     | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<SecurityPostureAssessment>;
-    readonly profile: $SingleLinkAccessor<CommunityProfile>;
-    readonly workflows: RemediationWorkflow.ObjectSet;
+    readonly assessmentRecord: $SingleLinkAccessor<SecurityPostureAssessment>;
+    readonly remediationWorkflows: RemediationWorkflow.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ControlId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly controlId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ControlFamily'
+     */
+    readonly controlFamily: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +90,21 @@ export namespace ControlGap {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RemediationDeadline'
      */
     readonly remediationDeadline: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +153,7 @@ export interface ControlGap extends $ObjectTypeDefinition {
     strictProps: ControlGap.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ControlGap';
-    description: 'An identified deficiency between current implementation and a required control in a framework.';
+    description: 'An identified deficiency between current posture and a required control baseline, tracked through remediation.';
     displayName: 'Control Gap';
     icon: {
       type: 'blueprint';
@@ -143,15 +162,14 @@ export interface ControlGap extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<SecurityPostureAssessment, false>;
-      profile: $ObjectMetadata.Link<CommunityProfile, false>;
-      workflows: $ObjectMetadata.Link<RemediationWorkflow, true>;
+      assessmentRecord: $ObjectMetadata.Link<SecurityPostureAssessment, false>;
+      remediationWorkflows: $ObjectMetadata.Link<RemediationWorkflow, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +178,15 @@ export interface ControlGap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ControlId'
+       *   display name: 'CanonicalTargetId'
        */
-      controlId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ControlFamily'
+       */
+      controlFamily: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +226,21 @@ export interface ControlGap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RemediationDeadline'
        */
       remediationDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
